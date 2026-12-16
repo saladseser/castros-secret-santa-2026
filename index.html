@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Secret Santa wish lists</title>
+<meta name="description" content="Our family's Secret Santa wish lists. Add what you'd like for Christmas and browse everyone else's.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎁</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Shrikhand&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <svg class="snow" viewBox="0 0 1200 300" preserveAspectRatio="none" aria-hidden="true"><g fill="#fff">
+    <circle cx="40" cy="40" r="3"/><circle cx="160" cy="210" r="2"/><circle cx="300" cy="90" r="3"/><circle cx="420" cy="250" r="2"/><circle cx="560" cy="30" r="2"/><circle cx="680" cy="170" r="3"/><circle cx="820" cy="60" r="2"/><circle cx="940" cy="230" r="3"/><circle cx="1080" cy="110" r="2"/><circle cx="1160" cy="270" r="3"/><circle cx="240" cy="160" r="2"/><circle cx="760" cy="280" r="2"/></g></svg>
+  <div class="in">
+    <div class="txt">
+      <h1>Secret Santa wish lists</h1>
+      <p>Add what you'd love to get this Christmas, then peek at everyone else's list. Your Secret Santa will find ideas here, and nobody finds out who's buying for whom.</p>
+    </div>
+    <svg class="gift" viewBox="0 0 220 200" aria-hidden="true">
+      <rect x="30" y="80" width="160" height="110" rx="8" fill="#d6363f"/>
+      <rect x="20" y="58" width="180" height="34" rx="6" fill="#b52a33"/>
+      <rect x="98" y="58" width="24" height="132" fill="#f2c14e"/>
+      <path d="M110 58c-30-40-70-30-58-6 8 16 40 8 58 6zM110 58c30-40 70-30 58-6-8 16-40 8-58 6z" fill="#f2c14e"/>
+      <circle cx="110" cy="58" r="9" fill="#e0a92e"/>
+      <circle cx="60" cy="130" r="5" fill="#fff" opacity=".5"/><circle cx="160" cy="150" r="5" fill="#fff" opacity=".5"/><circle cx="70" cy="170" r="4" fill="#fff" opacity=".5"/><circle cx="150" cy="105" r="4" fill="#fff" opacity=".5"/>
+    </svg>
+  </div>
+</header>
+
+<div id="setup" class="setup" hidden>
+  <strong>Almost there!</strong> This site isn't connected to its database yet. Paste your Firebase settings into <code>firebase-config.js</code> (see README.md).
+</div>
+
+<main>
+  <section class="panel mine" aria-labelledby="mineH">
+    <h2 id="mineH">My wish list</h2>
+
+    <form id="who">
+      <label for="myName">First, what's your name?</label>
+      <div class="inline">
+        <input id="myName" required maxlength="40" placeholder="Your name" autocomplete="given-name">
+        <button type="submit">That's me</button>
+      </div>
+    </form>
+
+    <div id="meBar" class="mebar" hidden>
+      Adding wishes as <strong id="meName"></strong>
+      <button type="button" class="link" id="changeMe">Not you?</button>
+    </div>
+
+    <form id="f" hidden>
+      <label for="wTitle">What do you want?</label>
+      <input id="wTitle" required maxlength="120" placeholder="Fuzzy socks, a book, headphones…">
+      <div class="row2">
+        <div><label for="wLink">Link <small>(optional)</small></label><input id="wLink" type="url" maxlength="500" placeholder="https://…"></div>
+        <div><label for="wPrice">Price <small>(opt.)</small></label><input id="wPrice" maxlength="20" placeholder="$25"></div>
+      </div>
+      <label for="wNote">Details <small>(size, color, etc.)</small></label>
+      <textarea id="wNote" maxlength="400" placeholder="Size M, anything blue"></textarea>
+      <div class="actions">
+        <button type="submit" id="saveBtn">Add to my list</button>
+        <button type="button" class="ghost" id="cancelBtn" hidden>Cancel edit</button>
+      </div>
+      <div class="status" id="status" role="status"></div>
+    </form>
+    <ul id="myItems"></ul>
+  </section>
+
+  <section aria-labelledby="allH">
+    <h2 id="allH">Everyone's lists</h2>
+    <div class="tools"><input id="q" type="search" placeholder="Search names or gifts" aria-label="Search lists"></div>
+    <div class="lists" id="lists"><div class="empty">Loading lists…</div></div>
+    <p class="note">Anyone with the link can see every list. Please only change your own!</p>
+  </section>
+</main>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>
