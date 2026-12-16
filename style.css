@@ -1,3 +1,4 @@
+[hidden]{display:none!important}
 :root{color-scheme:light dark;--bg:light-dark(#fbf7f2,#0d1f18);--card:light-dark(#fff,#15291f);--ink:light-dark(#1d2a24,#eef3ef);--mute:light-dark(#5d6b64,#a8b8af);--line:light-dark(#e6ded3,#24402f);--pine:#123a2c;--berry:#d6363f;--gold:#f2c14e}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
