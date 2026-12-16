@@ -1,4 +1,4 @@
-# The Castros' Secret Santa 2026 🎁
+# Secret Santa wish lists 🎁
 
 A little website where everyone in the family adds what they want for Christmas
 and browses everyone else's list. No accounts needed: open the link, type your
