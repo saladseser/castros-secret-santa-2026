@@ -13,6 +13,17 @@ let editing = null;
 
 try { me = localStorage.getItem('ss-name') || ''; } catch {}
 
+// The family code lives only in the link (after the #), never in this repo.
+// Without it the page shows nothing and the database can't be found.
+let room = location.hash.slice(1);
+try {
+  if (/^[\w-]{20,}$/.test(room)) localStorage.setItem('ss-room', room);
+  else room = localStorage.getItem('ss-room') || '';
+} catch {}
+if (!/^[\w-]{20,}$/.test(room)) room = '';
+const wishesCol = () => fs.collection(db, 'rooms', room, 'wishes');
+const wishDoc = id => fs.doc(db, 'rooms', room, 'wishes', id);
+
 // ---------- rendering ----------
 const itemHtml = (w, mine) => `
   <li class="item">
@@ -105,8 +116,8 @@ $('f').addEventListener('submit', async e => {
   const id = editing;
   resetForm();
   try {
-    if (id) await fs.updateDoc(fs.doc(db, 'wishes', id), w);
-    else await fs.addDoc(fs.collection(db, 'wishes'), { ...w, created: Date.now() });
+    if (id) await fs.updateDoc(wishDoc(id), w);
+    else await fs.addDoc(wishesCol(), { ...w, created: Date.now() });
     status('Saved ✓');
   } catch (err) {
     console.error(err);
@@ -132,7 +143,7 @@ $('myItems').addEventListener('click', async e => {
   if (del && db) {
     if (editing === del.dataset.del) resetForm();
     status('Removing…');
-    try { await fs.deleteDoc(fs.doc(db, 'wishes', del.dataset.del)); status('Removed'); }
+    try { await fs.deleteDoc(wishDoc(del.dataset.del)); status('Removed'); }
     catch (err) { console.error(err); status("Couldn't remove it. Try again."); }
   }
 });
@@ -140,7 +151,9 @@ $('myItems').addEventListener('click', async e => {
 // ---------- database ----------
 render();
 
-if (!firebaseConfig.projectId) {
+if (!room) {
+  document.querySelector('main').innerHTML = '<div class="empty" style="grid-column:1/-1">This page is private. Ask your family for the full link.</div>';
+} else if (!firebaseConfig.projectId) {
   $('setup').hidden = false;
   $('lists').innerHTML = '<div class="empty">Waiting for the database to be connected.</div>';
 } else {
@@ -151,7 +164,7 @@ if (!firebaseConfig.projectId) {
   ]);
   fs = firestore;
   db = fs.getFirestore(initializeApp(firebaseConfig));
-  const q = fs.query(fs.collection(db, 'wishes'), fs.orderBy('created'));
+  const q = fs.query(wishesCol(), fs.orderBy('created'));
   fs.onSnapshot(q, snap => {
     wishes = snap.docs.map(d => ({ id: d.id, ...d.data() }));
     render();

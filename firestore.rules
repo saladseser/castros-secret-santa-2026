@@ -1,9 +1,11 @@
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
-    // Anyone with the link can read and add wishes, but every wish must
-    // look like a wish (right fields, sensible lengths).
-    match /wishes/{wishId} {
+    // Wishes live under a secret family code that is only in the shared
+    // link, never in this repo. Nobody can list the codes, so without the
+    // link there is no way to find or read the wishes.
+    // Every wish must look like a wish (right fields, sensible lengths).
+    match /rooms/{room}/wishes/{wishId} {
       function validWish(d) {
         return d.keys().hasOnly(['name', 'title', 'link', 'price', 'note', 'created'])
           && d.name is string && d.name.size() > 0 && d.name.size() <= 40
@@ -13,9 +15,8 @@ service cloud.firestore {
           && d.note is string && d.note.size() <= 400
           && d.created is number;
       }
-      allow read: if true;
-      allow create, update: if validWish(request.resource.data);
-      allow delete: if true;
+      allow read, delete: if room.size() >= 20;
+      allow create, update: if room.size() >= 20 && validWish(request.resource.data);
     }
     // Everything else is off limits.
     match /{document=**} {
