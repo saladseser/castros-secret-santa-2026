@@ -15,7 +15,7 @@ try { me = localStorage.getItem('ss-name') || ''; } catch {}
 
 // The family code lives only in the link (after the #), never in this repo.
 // Without it the page shows nothing and the database can't be found.
-let room = location.hash.slice(1);
+let room = ((location.hash + ' ' + (new URLSearchParams(location.search).get('c') || '')).match(/[\w-]{20,}/) || [''])[0];
 try {
   if (/^[\w-]{20,}$/.test(room)) localStorage.setItem('ss-room', room);
   else room = localStorage.getItem('ss-room') || '';
